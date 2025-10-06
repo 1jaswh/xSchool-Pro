@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: body">
+<body>
+<div class="d-flex justify-content-between align-items-center mb-3">
+	<h2 th:text="${teacher.firstName + ' ' + teacher.lastName}"></h2>
+	<a class="btn btn-secondary" th:href="@{/teachers}">Back</a>
+</div>
+
+<div class="row g-4">
+	<div class="col-md-6">
+		<h4>Classes</h4>
+		<ul class="list-group">
+			<li class="list-group-item" th:each="c : ${teacher.classes}">
+				<a th:href="@{|/classes/${c.id}/roster|}" th:text="${c.name}"></a>
+			</li>
+		</ul>
+	</div>
+	<div class="col-md-6">
+		<h4>Contact</h4>
+		<ul class="list-group">
+			<li class="list-group-item"><strong>Email:</strong> <span th:text="${teacher.email}"></span></li>
+			<li class="list-group-item"><strong>Phone:</strong> <span th:text="${teacher.phone}"></span></li>
+			<li class="list-group-item"><strong>Qualifications:</strong> <span th:text="${teacher.qualifications}"></span></li>
+		</ul>
+	</div>
+</div>
+
+</body>
+</html>
+
+

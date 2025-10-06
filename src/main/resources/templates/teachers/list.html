@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: body">
+<body>
+<div class="d-flex justify-content-between align-items-center mb-3">
+	<h2>Teachers</h2>
+	<a class="btn btn-primary" th:href="@{/teachers/create}">New Teacher</a>
+</div>
+<div class="table-responsive">
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<th>ID</th>
+			<th>First Name</th>
+			<th>Last Name</th>
+			<th>Email</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr th:each="t : ${teachers}">
+			<td th:text="${t.id}"></td>
+			<td th:text="${t.firstName}"></td>
+			<td th:text="${t.lastName}"></td>
+			<td th:text="${t.email}"></td>
+			<td class="text-end">
+				<a class="btn btn-sm btn-outline-primary" th:href="@{|/teachers/${t.id}|}"><i class="bi bi-eye"></i> View</a>
+				<a class="btn btn-sm btn-secondary" th:href="@{|/teachers/${t.id}/edit|}"><i class="bi bi-pencil"></i> Edit</a>
+				<form th:action="@{|/teachers/${t.id}/delete|}" method="post" class="d-inline">
+					<button class="btn btn-sm btn-danger" type="submit"><i class="bi bi-trash"></i> Delete</button>
+				</form>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</div>
+</body>
+</html>
+
+

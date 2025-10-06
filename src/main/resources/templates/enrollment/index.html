@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: body">
+<body>
+<h2>Enrollment</h2>
+
+<div class="row g-4">
+	<div class="col-md-6">
+		<h4>Assign Classes to Student</h4>
+		<form th:action="@{/enrollment/assign-classes}" method="post">
+			<div class="mb-3">
+				<label class="form-label">Student</label>
+				<select class="form-select" name="studentId">
+					<option th:each="s : ${students}" th:value="${s.id}" th:text="${s.firstName + ' ' + s.lastName}"></option>
+				</select>
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Classes</label>
+				<select class="form-select" name="classIds" multiple size="6">
+					<option th:each="c : ${classes}" th:value="${c.id}" th:text="${c.name}"></option>
+				</select>
+			</div>
+			<button class="btn btn-primary" type="submit">Assign</button>
+		</form>
+	</div>
+	<div class="col-md-6">
+		<h4>Assign Subjects to Student</h4>
+		<form th:action="@{/enrollment/assign-subjects}" method="post">
+			<div class="mb-3">
+				<label class="form-label">Student</label>
+				<select class="form-select" name="studentId">
+					<option th:each="s : ${students}" th:value="${s.id}" th:text="${s.firstName + ' ' + s.lastName}"></option>
+				</select>
+			</div>
+			<div class="mb-3">
+				<label class="form-label">Subjects</label>
+				<select class="form-select" name="subjectIds" multiple size="6">
+					<option th:each="sb : ${subjects}" th:value="${sb.id}" th:text="${sb.code + ' - ' + sb.description}"></option>
+				</select>
+			</div>
+			<button class="btn btn-primary" type="submit">Assign</button>
+		</form>
+	</div>
+</div>
+
+</body>
+</html>
+
+

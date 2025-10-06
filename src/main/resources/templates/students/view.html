@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: body">
+<body>
+<div class="d-flex justify-content-between align-items-center mb-3">
+	<h2 th:text="${student.firstName + ' ' + student.lastName}"></h2>
+	<a class="btn btn-secondary" th:href="@{/students}">Back</a>
+</div>
+
+<div class="row g-4">
+	<div class="col-md-6">
+		<h4>Classes</h4>
+		<ul class="list-group">
+			<li class="list-group-item" th:each="c : ${student.classes}" th:text="${c.name}"></li>
+		</ul>
+	</div>
+	<div class="col-md-6">
+		<h4>Subjects</h4>
+		<ul class="list-group">
+			<li class="list-group-item" th:each="s : ${student.subjects}" th:text="${s.code + ' - ' + s.description}"></li>
+		</ul>
+	</div>
+</div>
+
+<div class="row g-4 mt-3">
+	<div class="col-md-6">
+		<h4>Fees</h4>
+		<table class="table table-sm">
+			<thead><tr><th>Amount</th><th>Due</th><th>Paid</th></tr></thead>
+			<tbody>
+			<tr th:each="f : ${student.fees}">
+				<td th:text="${#numbers.formatDecimal(f.amount,1,2)}"></td>
+				<td th:text="${f.dueDate}"></td>
+				<td th:text="${f.paid ? 'Yes' : 'No'}"></td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="col-md-6">
+		<h4>Attendance</h4>
+		<table class="table table-sm">
+			<thead><tr><th>Date</th><th>Status</th></tr></thead>
+			<tbody>
+			<tr th:each="a : ${student.attendanceRecords}">
+				<td th:text="${a.date}"></td>
+				<td th:text="${a.status}"></td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+</body>
+</html>
+
+

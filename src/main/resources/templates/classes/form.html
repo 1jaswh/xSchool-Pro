@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: body">
+<body>
+<h2 th:text="${schoolClass.id} == null ? 'Create Class' : 'Edit Class'"></h2>
+<form th:action="${schoolClass.id} == null ? @{/classes} : @{'/classes/' + ${schoolClass.id}}" th:object="${schoolClass}" method="post">
+	<div class="row g-3">
+		<div class="col-md-6">
+			<label class="form-label"><i class="bi bi-building-fill me-1"></i>Name</label>
+			<input class="form-control" th:field="*{name}" required />
+		</div>
+	</div>
+	<div class="mt-3">
+		<button class="btn btn-primary" type="submit">Save</button>
+		<a class="btn btn-secondary" th:href="@{/classes}">Cancel</a>
+	</div>
+</form>
+</body>
+</html>
+
+
